@@ -1,6 +1,32 @@
-// Exercise 62
-// TODO: Implement the solution here
+// Exercise 062
+use difficulty_attr::{easy, medium, hard};
+
+#[medium]
+fn metadata() {}
+
+
+//
+// TODO:
+// Read a text file and stream lines using `BufRead::lines`.
+//
+// Notes:
+// - Prefer returning Result/Option over panicking.
+// - Add tests in the `tests` module below.
 
 fn main() {
-    println!("Exercise 62");
+    println!("Exercise 062");
+    // TODO: Call your implementation here.
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn todo_exercise_062() {
+        // TODO: Replace with real tests once implemented.
+        // Example pattern:
+        // assert_eq!(your_fn(...), expected);
+        todo!("write tests for exercise_062");
+    }
 }

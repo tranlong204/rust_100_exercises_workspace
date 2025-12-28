@@ -1,6 +1,5 @@
 [workspace]
-members = [
-    "exercise_001",
+members = [    "exercise_001",
     "exercise_002",
     "exercise_003",
     "exercise_004",
@@ -99,5 +98,6 @@ members = [
     "exercise_097",
     "exercise_098",
     "exercise_099",
-    "exercise_100"
-]
+    "exercise_100",
+    "difficulty_attr",
+    "xtask"]

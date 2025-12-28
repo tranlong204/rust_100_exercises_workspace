@@ -1,6 +1,32 @@
-// Exercise 54
-// TODO: Implement the solution here
+// Exercise 054
+use difficulty_attr::{easy, medium, hard};
+
+#[medium]
+fn metadata() {}
+
+
+//
+// TODO:
+// Use `.into_iter()` vs `.iter()` vs `.iter_mut()` and show differences.
+//
+// Notes:
+// - Prefer returning Result/Option over panicking.
+// - Add tests in the `tests` module below.
 
 fn main() {
-    println!("Exercise 54");
+    println!("Exercise 054");
+    // TODO: Call your implementation here.
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn todo_exercise_054() {
+        // TODO: Replace with real tests once implemented.
+        // Example pattern:
+        // assert_eq!(your_fn(...), expected);
+        todo!("write tests for exercise_054");
+    }
 }
