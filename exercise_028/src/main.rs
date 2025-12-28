@@ -22,11 +22,16 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn find_max(nums: &[i32]) -> Option<i32> {
+        nums.iter().max().copied()
+    }
+
     #[test]
-    fn todo_exercise_028() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_028");
+    fn test_find_max() {
+        assert_eq!(find_max(&[1, 5, 3, 2]), Some(5));
+        assert_eq!(find_max(&[]), None);
+        assert_eq!(find_max(&[-1, -5, -3]), Some(-1));
+    }
+}
     }
 }

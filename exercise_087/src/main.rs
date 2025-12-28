@@ -23,10 +23,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_087() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_087");
+    fn test_debug_output() {
+        let value = 42;
+        eprintln!("Debug: value = {}", value);
+        assert_eq!(value, 42);
+    }
+}
     }
 }

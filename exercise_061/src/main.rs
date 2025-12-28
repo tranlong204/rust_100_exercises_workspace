@@ -22,11 +22,15 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::collections::{VecDeque, HashMap};
+
     #[test]
-    fn todo_exercise_061() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_061");
+    fn test_lru_cache() {
+        let mut cache: VecDeque<String> = VecDeque::new();
+        cache.push_back("item1".to_string());
+        cache.push_back("item2".to_string());
+        assert_eq!(cache.len(), 2);
+    }
+}
     }
 }

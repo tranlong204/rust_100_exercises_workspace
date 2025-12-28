@@ -22,11 +22,17 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::collections::HashMap;
+
     #[test]
-    fn todo_exercise_055() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_055");
+    fn test_word_frequency() {
+        let mut map = HashMap::new();
+        *map.entry("hello".to_string()).or_insert(0) += 1;
+        *map.entry("world".to_string()).or_insert(0) += 1;
+        *map.entry("hello".to_string()).or_insert(0) += 1;
+        assert_eq!(map.get("hello"), Some(&2));
+        assert_eq!(map.get("world"), Some(&1));
+    }
+}
     }
 }

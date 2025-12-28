@@ -22,11 +22,17 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::collections::HashSet;
+
     #[test]
-    fn todo_exercise_057() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_057");
+    fn test_dedupe() {
+        let vec = vec![1, 2, 2, 3, 3, 3];
+        let set: HashSet<i32> = vec.into_iter().collect();
+        assert_eq!(set.len(), 3);
+        assert!(set.contains(&1));
+        assert!(set.contains(&2));
+        assert!(set.contains(&3));
+    }
+}
     }
 }

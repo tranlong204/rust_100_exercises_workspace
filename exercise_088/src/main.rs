@@ -23,10 +23,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_088() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_088");
+    fn test_property_style() {
+        // Test invariant: sum of positive numbers is positive
+        let nums = vec![1, 2, 3, 4, 5];
+        let sum: i32 = nums.iter().sum();
+        assert!(sum > 0);
+    }
+}
     }
 }

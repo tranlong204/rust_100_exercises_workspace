@@ -22,11 +22,17 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::io::{BufRead, BufReader, Cursor};
+
     #[test]
-    fn todo_exercise_062() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_062");
+    fn test_bufread_lines() {
+        let data = "line1
+line2
+line3";
+        let reader = BufReader::new(Cursor::new(data));
+        let lines: Vec<String> = reader.lines().collect::<Result<_, _>>().unwrap();
+        assert_eq!(lines, vec!["line1", "line2", "line3"]);
+    }
+}
     }
 }

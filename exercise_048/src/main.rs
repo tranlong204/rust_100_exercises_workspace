@@ -23,10 +23,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_048() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_048");
+    fn test_matches_macro() {
+        let opt = Some(42);
+        assert!(matches!(opt, Some(_)));
+        assert!(!matches!(opt, None));
+    }
+}
     }
 }

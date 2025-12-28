@@ -23,10 +23,34 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_023() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_023");
+    fn test_mutable_borrow_and_push() {
+        let mut vec = vec![1, 2, 3];
+        vec.push(4);
+        vec.push(5);
+        assert_eq!(vec, vec![1, 2, 3, 4, 5]);
+    }
+
+    #[test]
+    fn test_cannot_read_while_mutably_borrowed() {
+        let mut vec = vec![1, 2, 3];
+        
+        // We can push (mutable borrow)
+        vec.push(4);
+        
+        // After push, we can read
+        assert_eq!(vec.len(), 4);
+        assert_eq!(vec[0], 1);
+    }
+
+    #[test]
+    fn test_exclusive_mutable_borrow() {
+        let mut vec = vec![1, 2, 3];
+        {
+            // Mutable borrow
+            vec.push(4);
+        } // Borrow ends here
+        
+        // Now we can read
+        assert_eq!(vec, vec![1, 2, 3, 4]);
     }
 }

@@ -23,10 +23,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_085() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_085");
+    #[should_panic(expected = "deliberate")]
+    fn test_should_panic() {
+        panic!("deliberate panic");
+    }
+}
     }
 }

@@ -22,11 +22,39 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn len_string(s: String) -> usize {
+        s.len()
+    }
+
+    fn len_str(s: &str) -> usize {
+        s.len()
+    }
+
     #[test]
-    fn todo_exercise_013() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_013");
+    fn test_len_string() {
+        let s = String::from("hello");
+        assert_eq!(len_string(s), 5);
+        // s is moved, can't use it here
+    }
+
+    #[test]
+    fn test_len_str() {
+        let s = String::from("world");
+        assert_eq!(len_str(&s), 5);
+        // s is still valid because we borrowed
+        assert_eq!(s, "world");
+    }
+
+    #[test]
+    fn test_len_str_with_string_literal() {
+        assert_eq!(len_str("test"), 4);
+    }
+
+    #[test]
+    fn test_len_str_borrowing() {
+        let s1 = String::from("hello");
+        let s2 = "world";
+        assert_eq!(len_str(&s1), 5);
+        assert_eq!(len_str(s2), 5);
     }
 }

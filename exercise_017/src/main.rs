@@ -22,11 +22,32 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn sum_and_return(vec: Vec<i32>) -> (i32, Vec<i32>) {
+        let sum: i32 = vec.iter().sum();
+        (sum, vec) // Return both sum and the vector
+    }
+
     #[test]
-    fn todo_exercise_017() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_017");
+    fn test_sum_and_return() {
+        let vec = vec![1, 2, 3, 4, 5];
+        let (sum, returned_vec) = sum_and_return(vec);
+        assert_eq!(sum, 15);
+        assert_eq!(returned_vec, vec![1, 2, 3, 4, 5]);
+    }
+
+    #[test]
+    fn test_sum_and_return_empty() {
+        let vec = Vec::new();
+        let (sum, returned_vec) = sum_and_return(vec);
+        assert_eq!(sum, 0);
+        assert!(returned_vec.is_empty());
+    }
+
+    #[test]
+    fn test_sum_and_return_negative() {
+        let vec = vec![-1, -2, 3];
+        let (sum, returned_vec) = sum_and_return(vec);
+        assert_eq!(sum, 0);
+        assert_eq!(returned_vec, vec![-1, -2, 3]);
     }
 }

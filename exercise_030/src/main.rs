@@ -22,11 +22,16 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn concat_slices(a: &[u8], b: &[u8]) -> Vec<u8> {
+        let mut result = Vec::with_capacity(a.len() + b.len());
+        result.extend_from_slice(a);
+        result.extend_from_slice(b);
+        result
+    }
+
     #[test]
-    fn todo_exercise_030() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_030");
+    fn test_concat_slices() {
+        assert_eq!(concat_slices(&[1, 2], &[3, 4]), vec![1, 2, 3, 4]);
+        assert_eq!(concat_slices(&[], &[1]), vec![1]);
     }
 }

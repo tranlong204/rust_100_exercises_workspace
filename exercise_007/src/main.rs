@@ -23,10 +23,23 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_007() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_007");
+    fn test_format_string() {
+        let name = "Rust";
+        let formatted = format!("Hello, {}!", name);
+        assert_eq!(formatted, "Hello, Rust!");
+    }
+
+    #[test]
+    fn test_format_with_numbers() {
+        let x = 42;
+        let y = 10;
+        let formatted = format!("x = {}, y = {}", x, y);
+        assert_eq!(formatted, "x = 42, y = 10");
+    }
+
+    #[test]
+    fn test_format_multiple_args() {
+        let formatted = format!("{}{}{}", "a", "b", "c");
+        assert_eq!(formatted, "abc");
     }
 }

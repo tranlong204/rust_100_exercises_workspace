@@ -23,10 +23,31 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_005() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_005");
+    fn test_immutable_variable() {
+        let x = 5;
+        // x = 6; // This would fail to compile - x is immutable
+        assert_eq!(x, 5);
+    }
+
+    #[test]
+    fn test_mutable_variable() {
+        let mut x = 5;
+        x = 6; // This works because x is mutable
+        assert_eq!(x, 6);
+        
+        x += 1;
+        assert_eq!(x, 7);
+    }
+
+    #[test]
+    fn test_mutability_difference() {
+        let immutable = 10;
+        let mut mutable = 10;
+        
+        // immutable += 1; // Would fail
+        mutable += 1;
+        
+        assert_eq!(immutable, 10);
+        assert_eq!(mutable, 11);
     }
 }

@@ -23,10 +23,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_051() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_051");
+    fn test_sum_with_iter() {
+        let vec = vec![1, 2, 3, 4, 5];
+        let sum: i32 = vec.iter().sum();
+        assert_eq!(sum, 15);
+    }
+}
     }
 }

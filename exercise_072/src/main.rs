@@ -22,11 +22,26 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::str::FromStr;
+
+    struct Number {
+        value: i32,
+    }
+
+    impl FromStr for Number {
+        type Err = String;
+        fn from_str(s: &str) -> Result<Self, Self::Err> {
+            s.parse::<i32>()
+                .map(|v| Number { value: v })
+                .map_err(|e| format!("Parse error: {}", e))
+        }
+    }
+
     #[test]
-    fn todo_exercise_072() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_072");
+    fn test_from_str() {
+        assert_eq!(Number::from_str("42").unwrap().value, 42);
+        assert!(Number::from_str("invalid").is_err());
+    }
+}
     }
 }

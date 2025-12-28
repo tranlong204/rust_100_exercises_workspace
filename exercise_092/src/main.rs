@@ -22,11 +22,14 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::sync::mpsc;
+
     #[test]
-    fn todo_exercise_092() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_092");
+    fn test_channel() {
+        let (tx, rx) = mpsc::channel();
+        tx.send(42).unwrap();
+        assert_eq!(rx.recv().unwrap(), 42);
+    }
+}
     }
 }

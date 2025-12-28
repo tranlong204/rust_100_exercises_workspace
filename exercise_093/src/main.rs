@@ -22,11 +22,15 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::thread;
+
     #[test]
-    fn todo_exercise_093() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_093");
+    fn test_thread_spawn() {
+        let handle = thread::spawn(|| {
+            42
+        });
+        assert_eq!(handle.join().unwrap(), 42);
+    }
+}
     }
 }

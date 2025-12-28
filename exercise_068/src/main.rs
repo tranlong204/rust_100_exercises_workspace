@@ -22,11 +22,25 @@ fn main() {
 mod tests {
     use super::*;
 
+    trait Summarize {
+        fn summarize(&self) -> String;
+    }
+
+    struct Article {
+        title: String,
+    }
+
+    impl Summarize for Article {
+        fn summarize(&self) -> String {
+            format!("Title: {}", self.title)
+        }
+    }
+
     #[test]
-    fn todo_exercise_068() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_068");
+    fn test_trait() {
+        let article = Article { title: "Rust".to_string() };
+        assert_eq!(article.summarize(), "Title: Rust");
+    }
+}
     }
 }

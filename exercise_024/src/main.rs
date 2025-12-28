@@ -22,11 +22,37 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn increment_all(nums: &mut [i32]) {
+        for num in nums {
+            *num += 1;
+        }
+    }
+
     #[test]
-    fn todo_exercise_024() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_024");
+    fn test_increment_all() {
+        let mut nums = vec![1, 2, 3, 4, 5];
+        increment_all(&mut nums);
+        assert_eq!(nums, vec![2, 3, 4, 5, 6]);
+    }
+
+    #[test]
+    fn test_increment_all_empty() {
+        let mut nums: Vec<i32> = vec![];
+        increment_all(&mut nums);
+        assert!(nums.is_empty());
+    }
+
+    #[test]
+    fn test_increment_all_negative() {
+        let mut nums = vec![-1, 0, 1];
+        increment_all(&mut nums);
+        assert_eq!(nums, vec![0, 1, 2]);
+    }
+
+    #[test]
+    fn test_increment_all_slice() {
+        let mut arr = [10, 20, 30];
+        increment_all(&mut arr);
+        assert_eq!(arr, [11, 21, 31]);
     }
 }

@@ -22,11 +22,20 @@ fn main() {
 mod tests {
     use super::*;
 
+    #[derive(Debug, PartialEq)]
+    enum Token {
+        Number(i64),
+        Plus,
+        Minus,
+        Star,
+        Slash,
+    }
+
     #[test]
-    fn todo_exercise_041() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_041");
+    fn test_token() {
+        assert_eq!(Token::Number(42), Token::Number(42));
+        assert_eq!(Token::Plus, Token::Plus);
+    }
+}
     }
 }

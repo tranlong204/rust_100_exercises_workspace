@@ -22,11 +22,33 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn take_and_return(s: String) -> String {
+        s // Return the moved String
+    }
+
     #[test]
-    fn todo_exercise_014() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_014");
+    fn test_take_and_return() {
+        let s1 = String::from("hello");
+        let s2 = take_and_return(s1);
+        // s1 is moved, but s2 now owns the value
+        assert_eq!(s2, "hello");
+    }
+
+    #[test]
+    fn test_take_and_return_chain() {
+        let s = String::from("test");
+        let result = take_and_return(take_and_return(s));
+        assert_eq!(result, "test");
+    }
+
+    #[test]
+    fn test_take_and_return_modified() {
+        fn take_and_modify(s: String) -> String {
+            format!("{}!", s)
+        }
+        
+        let s = String::from("hello");
+        let result = take_and_modify(s);
+        assert_eq!(result, "hello!");
     }
 }

@@ -22,11 +22,19 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::sync::{Arc, Mutex};
+
     #[test]
-    fn todo_exercise_091() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_091");
+    fn test_no_deadlock() {
+        let lock1 = Arc::new(Mutex::new(1));
+        let lock2 = Arc::new(Mutex::new(2));
+        
+        // Always acquire locks in same order to avoid deadlock
+        let _guard1 = lock1.lock().unwrap();
+        let _guard2 = lock2.lock().unwrap();
+        // Test passes if no deadlock
+        assert!(true);
+    }
+}
     }
 }

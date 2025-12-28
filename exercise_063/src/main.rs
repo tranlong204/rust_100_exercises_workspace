@@ -23,10 +23,12 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_063() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_063");
+    fn test_tail_n() {
+        let lines = vec!["line1", "line2", "line3", "line4", "line5"];
+        let n = 2;
+        let tail: Vec<&str> = lines.iter().rev().take(n).rev().copied().collect();
+        assert_eq!(tail, vec!["line4", "line5"]);
+    }
+}
     }
 }

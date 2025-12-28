@@ -22,11 +22,30 @@ fn main() {
 mod tests {
     use super::*;
 
+    struct User {
+        name: String,
+    }
+
     #[test]
-    fn todo_exercise_016() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_016");
+    fn test_move_user_into_vector() {
+        let user = User {
+            name: String::from("Alice"),
+        };
+        let mut users = Vec::new();
+        users.push(user); // user is moved into vector
+        // user is no longer valid
+        assert_eq!(users.len(), 1);
+        assert_eq!(users[0].name, "Alice");
+    }
+
+    #[test]
+    fn test_multiple_users() {
+        let users = vec![
+            User { name: String::from("Alice") },
+            User { name: String::from("Bob") },
+            User { name: String::from("Charlie") },
+        ];
+        assert_eq!(users.len(), 3);
+        assert_eq!(users[0].name, "Alice");
     }
 }

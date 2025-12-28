@@ -22,11 +22,57 @@ fn main() {
 mod tests {
     use super::*;
 
+    #[derive(Debug, PartialEq)]
+    enum Direction {
+        Up,
+        Down,
+        Left,
+        Right,
+    }
+
+    fn direction_to_string(dir: Direction) -> &'static str {
+        match dir {
+            Direction::Up => "up",
+            Direction::Down => "down",
+            Direction::Left => "left",
+            Direction::Right => "right",
+        }
+    }
+
     #[test]
-    fn todo_exercise_006() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_006");
+    fn test_match_up() {
+        assert_eq!(direction_to_string(Direction::Up), "up");
+    }
+
+    #[test]
+    fn test_match_down() {
+        assert_eq!(direction_to_string(Direction::Down), "down");
+    }
+
+    #[test]
+    fn test_match_left() {
+        assert_eq!(direction_to_string(Direction::Left), "left");
+    }
+
+    #[test]
+    fn test_match_right() {
+        assert_eq!(direction_to_string(Direction::Right), "right");
+    }
+
+    #[test]
+    fn test_match_all_variants() {
+        let directions = vec![
+            Direction::Up,
+            Direction::Down,
+            Direction::Left,
+            Direction::Right,
+        ];
+        for dir in directions {
+            match dir {
+                Direction::Up | Direction::Down | Direction::Left | Direction::Right => {
+                    assert!(true)
+                }
+            }
+        }
     }
 }

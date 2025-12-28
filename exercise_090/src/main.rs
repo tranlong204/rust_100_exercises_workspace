@@ -22,11 +22,15 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::sync::{Arc, Mutex};
+
     #[test]
-    fn todo_exercise_090() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_090");
+    fn test_arc_mutex() {
+        let data = Arc::new(Mutex::new(0));
+        let data_clone = Arc::clone(&data);
+        *data_clone.lock().unwrap() = 42;
+        assert_eq!(*data.lock().unwrap(), 42);
+    }
+}
     }
 }

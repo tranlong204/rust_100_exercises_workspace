@@ -22,11 +22,20 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::convert::From;
+
+    #[derive(Debug)]
+    struct MyError(String);
+
+    impl From<std::num::ParseIntError> for MyError {
+        fn from(err: std::num::ParseIntError) -> Self {
+            MyError(format!("Parse error: {}", err))
+        }
+    }
+
     #[test]
-    fn todo_exercise_050() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_050");
+    fn test_from_error() {
+        let result: Result<i32, _> = "42".parse();
+        assert!(result.is_ok());
     }
 }

@@ -22,11 +22,28 @@ fn main() {
 mod tests {
     use super::*;
 
+    trait IteratorLike {
+        type Item;
+        fn next(&mut self) -> Option<Self::Item>;
+    }
+
+    struct Counter {
+        count: i32,
+    }
+
+    impl IteratorLike for Counter {
+        type Item = i32;
+        fn next(&mut self) -> Option<Self::Item> {
+            self.count += 1;
+            Some(self.count)
+        }
+    }
+
     #[test]
-    fn todo_exercise_077() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_077");
+    fn test_associated_type() {
+        let mut counter = Counter { count: 0 };
+        assert_eq!(counter.next(), Some(1));
+    }
+}
     }
 }

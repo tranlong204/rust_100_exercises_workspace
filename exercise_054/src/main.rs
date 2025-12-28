@@ -23,10 +23,24 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_054() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_054");
+    fn test_iter_variants() {
+        let vec = vec![1, 2, 3];
+        
+        // iter() - borrows
+        let sum: i32 = vec.iter().sum();
+        assert_eq!(sum, 6);
+        
+        // iter_mut() - mutable borrow
+        let mut vec2 = vec![1, 2, 3];
+        for x in vec2.iter_mut() {
+            *x += 1;
+        }
+        assert_eq!(vec2, vec![2, 3, 4]);
+        
+        // into_iter() - consumes
+        let sum2: i32 = vec.into_iter().sum();
+        assert_eq!(sum2, 6);
+    }
+}
     }
 }

@@ -22,11 +22,33 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn first_char(s: &str) -> Option<char> {
+        s.chars().next()
+    }
+
     #[test]
-    fn todo_exercise_021() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_021");
+    fn test_first_char_some() {
+        assert_eq!(first_char("hello"), Some('h'));
+        assert_eq!(first_char("world"), Some('w'));
+    }
+
+    #[test]
+    fn test_first_char_empty() {
+        assert_eq!(first_char(""), None);
+    }
+
+    #[test]
+    fn test_first_char_unicode() {
+        assert_eq!(first_char("🚀"), Some('🚀'));
+        assert_eq!(first_char("ñ"), Some('ñ'));
+        assert_eq!(first_char("中"), Some('中'));
+    }
+
+    #[test]
+    fn test_first_char_multibyte() {
+        let s = "hello";
+        assert_eq!(first_char(s), Some('h'));
+        // Original string is still valid (we borrowed)
+        assert_eq!(s, "hello");
     }
 }

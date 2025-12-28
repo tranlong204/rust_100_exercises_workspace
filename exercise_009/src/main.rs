@@ -23,10 +23,33 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_009() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_009");
+    fn test_if_let_some() {
+        let opt: Option<i32> = Some(42);
+        let mut found = false;
+        if let Some(value) = opt {
+            assert_eq!(value, 42);
+            found = true;
+        }
+        assert!(found);
+    }
+
+    #[test]
+    fn test_if_let_none() {
+        let opt: Option<i32> = None;
+        let mut found = false;
+        if let Some(_) = opt {
+            found = true;
+        }
+        assert!(!found);
+    }
+
+    #[test]
+    fn test_if_let_with_value() {
+        let opt: Option<i32> = Some(100);
+        if let Some(x) = opt {
+            assert_eq!(x, 100);
+        } else {
+            panic!("Expected Some value");
+        }
     }
 }

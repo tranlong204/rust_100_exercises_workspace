@@ -23,10 +23,11 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_053() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_053");
+    fn test_filter_even() {
+        let nums = vec![1, 2, 3, 4, 5, 6];
+        let evens: Vec<i32> = nums.iter().filter(|&&n| n % 2 == 0).copied().collect();
+        assert_eq!(evens, vec![2, 4, 6]);
+    }
+}
     }
 }

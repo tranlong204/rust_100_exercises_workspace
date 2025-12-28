@@ -23,10 +23,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_064() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_064");
+    fn test_uniq() {
+        let vec = vec![1, 1, 2, 2, 2, 3, 3];
+        let uniq: Vec<i32> = vec.iter()
+            .fold(Vec::new(), |mut acc, &x| {
+                if acc.last() != Some(&x) {
+                    acc.push(x);
+                }
+                acc
+            });
+        assert_eq!(uniq, vec![1, 2, 3]);
+    }
+}
     }
 }

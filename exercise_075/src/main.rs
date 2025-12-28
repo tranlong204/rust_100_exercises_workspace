@@ -22,11 +22,23 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::convert::AsRef;
+
+    struct Wrapper {
+        s: String,
+    }
+
+    impl AsRef<str> for Wrapper {
+        fn as_ref(&self) -> &str {
+            &self.s
+        }
+    }
+
     #[test]
-    fn todo_exercise_075() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_075");
+    fn test_as_ref() {
+        let w = Wrapper { s: "test".to_string() };
+        assert_eq!(w.as_ref(), "test");
+    }
+}
     }
 }

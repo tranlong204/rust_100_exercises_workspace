@@ -22,11 +22,16 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn min<T: Ord>(a: T, b: T) -> T {
+        if a < b { a } else { b }
+    }
+
     #[test]
-    fn todo_exercise_066() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_066");
+    fn test_min_generic() {
+        assert_eq!(min(1, 2), 1);
+        assert_eq!(min('a', 'z'), 'a');
+        assert_eq!(min("a", "z"), "a");
+    }
+}
     }
 }

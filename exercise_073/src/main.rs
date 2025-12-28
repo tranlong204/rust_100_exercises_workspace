@@ -22,11 +22,26 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::convert::TryFrom;
+
+    struct Positive(i32);
+
+    impl TryFrom<i32> for Positive {
+        type Error = String;
+        fn try_from(value: i32) -> Result<Self, Self::Error> {
+            if value > 0 {
+                Ok(Positive(value))
+            } else {
+                Err("Must be positive".to_string())
+            }
+        }
+    }
+
     #[test]
-    fn todo_exercise_073() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_073");
+    fn test_try_from() {
+        assert!(Positive::try_from(42).is_ok());
+        assert!(Positive::try_from(-1).is_err());
+    }
+}
     }
 }

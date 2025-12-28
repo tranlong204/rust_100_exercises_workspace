@@ -23,10 +23,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_084() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_084");
+    fn test_table_driven() {
+        let test_cases = vec![
+            ("hello", 5),
+            ("world", 5),
+            ("", 0),
+        ];
+        for (input, expected) in test_cases {
+            assert_eq!(input.len(), expected);
+        }
+    }
+}
     }
 }

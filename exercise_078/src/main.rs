@@ -22,11 +22,23 @@ fn main() {
 mod tests {
     use super::*;
 
+    trait Plugin {
+        fn execute(&self) -> String;
+    }
+
+    struct MyPlugin;
+
+    impl Plugin for MyPlugin {
+        fn execute(&self) -> String {
+            "result".to_string()
+        }
+    }
+
     #[test]
-    fn todo_exercise_078() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_078");
+    fn test_plugin() {
+        let plugin: Box<dyn Plugin> = Box::new(MyPlugin);
+        assert_eq!(plugin.execute(), "result");
+    }
+}
     }
 }

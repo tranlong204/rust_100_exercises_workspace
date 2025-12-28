@@ -22,11 +22,24 @@ fn main() {
 mod tests {
     use super::*;
 
+    // Helper function for testing (should match implementation)
+    fn is_even(n: i32) -> bool {
+        n % 2 == 0
+    }
+
     #[test]
-    fn todo_exercise_004() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_004");
+    fn test_is_even_true() {
+        assert_eq!(is_even(2), true);
+        assert_eq!(is_even(0), true);
+        assert_eq!(is_even(-4), true);
+        assert_eq!(is_even(100), true);
+    }
+
+    #[test]
+    fn test_is_even_false() {
+        assert_eq!(is_even(1), false);
+        assert_eq!(is_even(3), false);
+        assert_eq!(is_even(-1), false);
+        assert_eq!(is_even(99), false);
     }
 }

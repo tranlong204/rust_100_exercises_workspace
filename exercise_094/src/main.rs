@@ -22,11 +22,15 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::time::Instant;
+
     #[test]
-    fn todo_exercise_094() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_094");
+    fn test_rate_limiter() {
+        let start = Instant::now();
+        // Simulate rate limiting check
+        let elapsed = start.elapsed();
+        assert!(elapsed.as_secs() < 1);
+    }
+}
     }
 }

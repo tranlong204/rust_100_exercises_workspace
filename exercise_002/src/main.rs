@@ -23,10 +23,22 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_002() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_002");
+    fn test_read_line_trim_newline() {
+        // Test reading a line and trimming newline
+        let input = "hello\n";
+        let trimmed = input.trim_end_matches('\n');
+        assert_eq!(trimmed, "hello");
+        
+        let input2 = "world\r\n";
+        let trimmed2 = input2.trim_end_matches('\n').trim_end_matches('\r');
+        assert_eq!(trimmed2, "world");
+    }
+
+    #[test]
+    fn test_read_line_no_newline() {
+        // Test that a line without newline works correctly
+        let input = "no newline";
+        let trimmed = input.trim_end_matches('\n');
+        assert_eq!(trimmed, "no newline");
     }
 }

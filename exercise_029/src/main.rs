@@ -22,11 +22,15 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn count_bytes_vs_chars(s: &str) -> (usize, usize) {
+        (s.len(), s.chars().count())
+    }
+
     #[test]
-    fn todo_exercise_029() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_029");
+    fn test_count_bytes_vs_chars() {
+        assert_eq!(count_bytes_vs_chars("hello"), (5, 5));
+        assert_eq!(count_bytes_vs_chars("🚀"), (4, 1)); // 4 bytes, 1 char
+    }
+}
     }
 }

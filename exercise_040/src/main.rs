@@ -22,11 +22,17 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::borrow::Cow;
+
     #[test]
-    fn todo_exercise_040() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_040");
+    fn test_cow() {
+        let s = "hello";
+        let cow: Cow<str> = Cow::Borrowed(s);
+        assert_eq!(cow, "hello");
+        
+        let owned: Cow<str> = Cow::Owned(String::from("world"));
+        assert_eq!(owned, "world");
+    }
+}
     }
 }

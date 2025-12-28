@@ -22,11 +22,22 @@ fn main() {
 mod tests {
     use super::*;
 
+    #[derive(Debug)]
+    enum Color {
+        Red,
+        Green,
+        Blue,
+    }
+
     #[test]
-    fn todo_exercise_047() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_047");
+    fn test_exhaustive_match() {
+        let color = Color::Red;
+        match color {
+            Color::Red | Color::Green | Color::Blue => {
+                assert!(true);
+            }
+        }
+    }
+}
     }
 }

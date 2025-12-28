@@ -22,11 +22,21 @@ fn main() {
 mod tests {
     use super::*;
 
+    #[derive(Debug, PartialEq)]
+    enum State {
+        Idle,
+        Running,
+        Finished,
+    }
+
     #[test]
-    fn todo_exercise_098() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_098");
+    fn test_state_machine() {
+        let mut state = State::Idle;
+        state = State::Running;
+        assert_eq!(state, State::Running);
+        state = State::Finished;
+        assert_eq!(state, State::Finished);
+    }
+}
     }
 }

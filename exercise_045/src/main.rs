@@ -22,11 +22,18 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn parse_port(s: &str) -> Result<u16, String> {
+        s.parse::<u16>()
+            .map_err(|_| format!("Invalid port: {}", s))
+    }
+
     #[test]
-    fn todo_exercise_045() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_045");
+    fn test_parse_port() {
+        assert_eq!(parse_port("8080"), Ok(8080));
+        assert_eq!(parse_port("65535"), Ok(65535));
+        assert!(parse_port("invalid").is_err());
+        assert!(parse_port("99999").is_err());
+    }
+}
     }
 }

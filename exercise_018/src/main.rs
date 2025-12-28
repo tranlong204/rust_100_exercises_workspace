@@ -23,10 +23,34 @@ mod tests {
     use super::*;
 
     #[test]
-    fn todo_exercise_018() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_018");
+    fn test_borrow_lengths_without_cloning() {
+        let strings = vec![
+            String::from("hello"),
+            String::from("world"),
+            String::from("rust"),
+        ];
+        
+        // Borrow to get lengths without cloning
+        let lengths: Vec<usize> = strings.iter().map(|s| s.len()).collect();
+        
+        // strings is still valid
+        assert_eq!(lengths, vec![5, 5, 4]);
+        assert_eq!(strings[0], "hello");
+        assert_eq!(strings[1], "world");
+        assert_eq!(strings[2], "rust");
+    }
+
+    #[test]
+    fn test_print_lengths_via_borrowing() {
+        let strings = vec![
+            String::from("a"),
+            String::from("ab"),
+            String::from("abc"),
+        ];
+        
+        let lengths: Vec<usize> = strings.iter().map(|s| s.len()).collect();
+        assert_eq!(lengths, vec![1, 2, 3]);
+        // Original strings are still owned
+        assert_eq!(strings.len(), 3);
     }
 }

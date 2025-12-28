@@ -22,11 +22,23 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::fmt;
+
+    struct MyType {
+        value: i32,
+    }
+
+    impl fmt::Display for MyType {
+        fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+            write!(f, "MyType({})", self.value)
+        }
+    }
+
     #[test]
-    fn todo_exercise_071() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_071");
+    fn test_display() {
+        let t = MyType { value: 42 };
+        assert_eq!(format!("{}", t), "MyType(42)");
+    }
+}
     }
 }

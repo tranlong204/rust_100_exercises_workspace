@@ -22,11 +22,22 @@ fn main() {
 mod tests {
     use super::*;
 
+    use std::ops::Deref;
+
+    struct MyBox<T>(T);
+
+    impl<T> Deref for MyBox<T> {
+        type Target = T;
+        fn deref(&self) -> &Self::Target {
+            &self.0
+        }
+    }
+
     #[test]
-    fn todo_exercise_074() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_074");
+    fn test_deref() {
+        let my_box = MyBox(5);
+        assert_eq!(*my_box, 5);
+    }
+}
     }
 }

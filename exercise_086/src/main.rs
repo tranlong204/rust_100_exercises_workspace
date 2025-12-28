@@ -22,11 +22,20 @@ fn main() {
 mod tests {
     use super::*;
 
+    /// Adds two numbers
+    /// 
+    /// # Examples
+    /// ```
+    /// assert_eq!(add(2, 3), 5);
+    /// ```
+    fn add(a: i32, b: i32) -> i32 {
+        a + b
+    }
+
     #[test]
-    fn todo_exercise_086() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_086");
+    fn test_doc_test_example() {
+        assert_eq!(add(2, 3), 5);
+    }
+}
     }
 }

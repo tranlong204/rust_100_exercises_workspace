@@ -22,11 +22,31 @@ fn main() {
 mod tests {
     use super::*;
 
+    fn swap_two(mut a: i32, mut b: i32) -> (i32, i32) {
+        let temp = a;
+        a = b;
+        b = temp;
+        (a, b)
+    }
+
     #[test]
-    fn todo_exercise_008() {
-        // TODO: Replace with real tests once implemented.
-        // Example pattern:
-        // assert_eq!(your_fn(...), expected);
-        todo!("write tests for exercise_008");
+    fn test_swap_two() {
+        let (a, b) = swap_two(1, 2);
+        assert_eq!(a, 2);
+        assert_eq!(b, 1);
+    }
+
+    #[test]
+    fn test_swap_two_same_values() {
+        let (a, b) = swap_two(5, 5);
+        assert_eq!(a, 5);
+        assert_eq!(b, 5);
+    }
+
+    #[test]
+    fn test_swap_two_negative() {
+        let (a, b) = swap_two(-10, 20);
+        assert_eq!(a, 20);
+        assert_eq!(b, -10);
     }
 }
