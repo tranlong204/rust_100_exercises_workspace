@@ -6,7 +6,6 @@ fn metadata() {}
 
 
 //
-// TODO:
 // Print “Hello, Rust!” and explain `fn main()`.
 //
 // Notes:
@@ -14,8 +13,7 @@ fn metadata() {}
 // - Add tests in the `tests` module below.
 
 fn main() {
-    println!("Exercise 001");
-    // TODO: Call your implementation here.
+    println!("Hello, Rust!");
 }
 
 #[cfg(test)]

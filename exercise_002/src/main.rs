@@ -1,3 +1,4 @@
+use std::io;
 // Exercise 002
 use difficulty_attr::{easy, medium, hard};
 
@@ -6,7 +7,6 @@ fn metadata() {}
 
 
 //
-// TODO:
 // Read one line from stdin and trim newline safely.
 //
 // Notes:
@@ -15,7 +15,10 @@ fn metadata() {}
 
 fn main() {
     println!("Exercise 002");
-    // TODO: Call your implementation here.
+    let mut input_line = String::new();
+    io::stdin().read_line(&mut input_line).unwrap();
+    let trimmed = input_line.trim();
+    println!("Trimmed: {}", trimmed);
 }
 
 #[cfg(test)]

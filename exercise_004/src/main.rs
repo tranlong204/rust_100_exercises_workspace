@@ -6,7 +6,6 @@ fn metadata() {}
 
 
 //
-// TODO:
 // Write a function `is_even(n: i32) -> bool` and call it.
 //
 // Notes:
