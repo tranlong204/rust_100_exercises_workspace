@@ -15,7 +15,11 @@ fn metadata() {}
 
 fn main() {
     println!("Exercise 004");
-    // TODO: Call your implementation here.
+    println!("{}", is_even(3));
+}
+
+fn is_even(num: i32) -> bool {
+    num % 2 == 0
 }
 
 #[cfg(test)]
