@@ -111,5 +111,4 @@ Easy: **0/30**  •  Medium: **0/45**  •  Hard: **0/25**
 ## How completion is detected
 
 - An exercise is considered **done** when `src/main.rs` no longer contains `TODO:` and no longer contains `todo!(`.
-
 - Difficulty is read from the real attribute macro tag on the `metadata` item (`#[easy]`, `#[medium]`, `#[hard]`).
